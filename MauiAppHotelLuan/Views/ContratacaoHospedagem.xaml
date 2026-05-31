@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotelLuan.Views.ContratacaoHospedagem"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#0F172A" Offset="0.0"/>
+            <GradientStop Color="#1E293B" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="🏨 Reserva de Hospedagem"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <Frame CornerRadius="20"
+                   HasShadow="True"
+                   BackgroundColor="#334155"
+                   BorderColor="#475569"
+                   Padding="20">
+
+                <VerticalStackLayout Spacing="20">
+
+                    <Label Text="Hóspedes"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+
+                    <Grid ColumnDefinitions="*,40,120"
+      RowDefinitions="Auto,Auto"
+      RowSpacing="15">
+
+                        <!-- Adultos -->
+                        <Label Grid.Row="0"
+           Grid.Column="0"
+           Text="👨 Adultos"
+           FontSize="16"
+           TextColor="White"
+           VerticalTextAlignment="Center" />
+
+                        <Label Grid.Row="0"
+           Grid.Column="1"
+           Text="{Binding Value, Source={x:Reference stpAdultos}, StringFormat='{0:F0}'}"
+           FontSize="18"
+           FontAttributes="Bold"
+           TextColor="#38BDF8"
+           HorizontalTextAlignment="Center"
+           VerticalTextAlignment="Center" />
+
+                        <Stepper Grid.Row="0"
+             Grid.Column="2"
+             x:Name="stpAdultos"
+             Minimum="1"
+             Maximum="10"
+             Value="1"
+             Scale="1.2" />
+
+                        <!-- Crianças -->
+                        <Label Grid.Row="1"
+           Grid.Column="0"
+           Text="🧒 Crianças"
+           FontSize="16"
+           TextColor="White"
+           VerticalTextAlignment="Center" />
+
+                        <Label Grid.Row="1"
+           Grid.Column="1"
+           Text="{Binding Value, Source={x:Reference stpCriancas}, StringFormat='{0:F0}'}"
+           FontSize="18"
+           FontAttributes="Bold"
+           TextColor="#38BDF8"
+           HorizontalTextAlignment="Center"
+           VerticalTextAlignment="Center" />
+
+                        <Stepper Grid.Row="1"
+             Grid.Column="2"
+             x:Name="stpCriancas"
+             Minimum="0"
+             Maximum="10"
+             Scale="1.2" />
+
+                    </Grid>
+
+                    <Label Text="Suíte"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+
+                    <Picker x:Name="pckQuarto"
+                            Title="Selecione sua suíte"
+                            BackgroundColor="#475569"
+                            TextColor="White" />
+
+                    <Frame CornerRadius="15"
+                           BackgroundColor="#475569"
+                           BorderColor="#64748B"
+                           Padding="15">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Label Text="📅 Período da Estadia"
+                                   FontAttributes="Bold"
+                                   FontSize="18"
+                                   TextColor="White" />
+
+                            <Label Text="Check-in"
+                                   TextColor="White" />
+
+                            <DatePicker x:Name="dtpckCheckin"
+                                        TextColor="White" />
+
+                            <Label Text="Check-out"
+                                   TextColor="White" />
+
+                            <DatePicker x:Name="dtpckCheckout"
+                                        TextColor="White" />
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                    <Button Text="CALCULAR HOSPEDAGEM"
+                            Clicked="OnCalcularHospedagemClicked"
+                            HeightRequest="55"
+                            CornerRadius="15"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            BackgroundColor="#2563EB"
+                            TextColor="White" />
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
